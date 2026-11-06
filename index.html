@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--HEAD-->
+<title>Airlander</title>
+<meta name="description" content="Build an airline from one turboprop into a global carrier on a real world map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<!--/HEAD-->
+</head>
+<body>
+<!--BODY-->
+<div id="app">
+  <canvas id="map" aria-label="World map with your airline's routes and aircraft"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <span id="hud-dot" class="livery-dot"></span>
+      <div class="brand-text">
+        <div id="hud-name" class="name">Airlander</div>
+        <div class="lv"><span id="hud-level">Lv 1</span><span class="xp"><i id="hud-xp"></i></span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>Cash</label><b id="hud-cash">$0</b></div>
+      <div class="stat hide-sm"><label>Value</label><b id="hud-value">$0</b></div>
+      <div class="stat hide-md"><label>Reputation</label><b id="hud-rep">50</b></div>
+      <div class="stat hide-md"><label>Jet fuel</label><b id="hud-fuel">$0.80</b></div>
+    </div>
+    <div class="clock"><div id="hud-date">–</div><div id="hud-time">–</div></div>
+    <div id="speed" class="speed" role="group" aria-label="Game speed">
+      <button data-speed="0" title="Pause (Space)" aria-label="Pause">❚❚</button>
+      <button data-speed="1" title="Normal: a day takes a minute (1)">1×</button>
+      <button data-speed="2" title="Fast (2)">4×</button>
+      <button data-speed="3" title="Faster (3)">12×</button>
+      <button data-speed="4" title="Fastest (4)">40×</button>
+    </div>
+    <button id="panel-toggle" class="manage" aria-controls="panel" aria-expanded="true">Manage</button>
+  </header>
+
+  <div id="goals" class="goals"></div>
+  <div id="pick-banner" class="banner" hidden></div>
+
+  <div id="map-controls" class="map-controls">
+    <button id="btn-route" class="btn primary" title="Plan a new route (R)">New route</button>
+    <div class="zoom">
+      <button id="zoom-in" aria-label="Zoom in">+</button>
+      <button id="zoom-out" aria-label="Zoom out">−</button>
+      <button id="zoom-home" aria-label="Go to home hub" title="Home hub (H)">⌂</button>
+    </div>
+  </div>
+
+  <aside id="panel" class="panel" aria-label="Airline management">
+    <nav id="tabs" class="tabs"></nav>
+    <div id="panel-body" class="panel-body"></div>
+  </aside>
+
+  <div id="card" class="card" hidden></div>
+  <div id="ticker" class="ticker"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal" hidden></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+</div>
+<!--/BODY-->
+<!--SCRIPTS-->
+<script src="js/world-data.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/map.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<!--/SCRIPTS-->
+</body>
+</html>

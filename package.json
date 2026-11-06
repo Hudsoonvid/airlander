@@ -1,0 +1,14 @@
+{
+  "name": "airlander",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Airline tycoon simulator on a real world map",
+  "scripts": {
+    "world": "node tools/gen-world.mjs",
+    "build": "node tools/build.mjs",
+    "sim": "node tools/sim-test.mjs"
+  },
+  "devDependencies": {
+    "world-atlas": "2.0.2"
+  }
+}
